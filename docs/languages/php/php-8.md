@@ -40,6 +40,24 @@ Hello, Alice!
 
 Here `$name` holds `Alice`. Inside double quotes php replaces `$name` with that value, so `$msg` becomes `Hello, Alice!`. `$single` and `$double` end up with the same text, because the quote style only matters when the string contains a variable or an escape sequence.
 
+### Boundary: single quotes do not interpolate
+
+```php
+<?php
+$name = "Alice";
+
+echo 'Hello, $name!'; // Hello, $name!
+?>
+```
+
+Output:
+
+```text
+Hello, $name!
+```
+
+The same text in single quotes is printed literally: `$name` is not replaced, so the output still contains the characters `$name`.
+
 * * *
 
 ## String Length
