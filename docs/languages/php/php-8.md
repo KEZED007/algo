@@ -32,6 +32,14 @@ echo $msg; // Hello, Alice!
 ?>
 ```
 
+Output:
+
+```text
+Hello, Alice!
+```
+
+Here `$name` holds `Alice`. Inside double quotes php replaces `$name` with that value, so `$msg` becomes `Hello, Alice!`. `$single` and `$double` end up with the same text, because the quote style only matters when the string contains a variable or an escape sequence.
+
 * * *
 
 ## String Length
