@@ -1,0 +1,23 @@
+Tool versions:
+  PHP 8.6.0 (cli) (built: Nov 17 2026 14:21:54) (NTS)
+  v26.8.2
+  Python 3.15.2
+
+[worked example]
+  expected: 'Hello, Alice!'
+  actual:   'Hello, Alice!'
+[worked example vs published output]
+  expected: 'Hello, Alice!'
+  actual:   'Hello, Alice!'
+[single == double]
+  expected: 'Hello, Alice!|true'
+  actual:   'Hello, Alice!|true'
+[boundary]
+  expected: 'Hello, $name!'
+  actual:   'Hello, $name!'
+[boundary vs published output]
+  expected: 'Hello, $name!'
+  actual:   'Hello, $name!'
+[deliberate wrong result] correctly rejected
+
+ALL CHECKS PASSED
