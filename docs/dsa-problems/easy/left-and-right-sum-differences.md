@@ -39,6 +39,11 @@ Output: `[0]`
 **Explanation:** The array `leftSum` is `[0]` and the array `rightSum` is `[0]`.
 The array `answer` is `[|0 - 0|] = [0]`.
 
+**Boundary case: a single element**
+Input: `nums = [7]`
+Output: `[0]`
+**Explanation:** What decides this result is the rule above: a side with no elements has sum `0`. With one element, index `0` has nothing on its left and nothing on its right, so the answer is `|0 - 0| = 0` whatever the value of that element is.
+
 ## Video Explanation
 
 <LiteYouTubeEmbed
