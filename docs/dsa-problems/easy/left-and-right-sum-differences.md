@@ -39,6 +39,11 @@ Output: `[0]`
 **Explanation:** The array `leftSum` is `[0]` and the array `rightSum` is `[0]`.
 The array `answer` is `[|0 - 0|] = [0]`.
 
+**Boundary case: a single element**
+Input: `nums = [7]`
+Output: `[0]`
+**Explanation:** What decides this result is the rule above: a side with no elements has sum `0`. With one element, index `0` has nothing on its left and nothing on its right, so the answer is `|0 - 0| = 0` whatever the value of that element is.
+
 ## Video Explanation
 
 <LiteYouTubeEmbed
@@ -61,6 +66,15 @@ To avoid calculating the left and right sums from scratch for every element (whi
 2. Initialize a `leftSum` variable to 0.
 3. Iterate through the array. For any element at index `i`, the `rightSum` can be deduced dynamically using the formula: `rightSum = totalSum - leftSum - nums[i]`.
 4. Calculate the absolute difference, add it to our answer array, and update the `leftSum` by adding `nums[i]` before moving to the next iteration.
+
+For `nums = [10, 4, 8, 3]`, `totalSum` is `25`. The values at each step are:
+
+| `i` | `nums[i]` | `leftSum` | `rightSum` | `answer[i]` |
+|-----|-----------|-----------|------------|-------------|
+| 0 | 10 | 0 | 15 | 15 |
+| 1 | 4 | 10 | 11 | 1 |
+| 2 | 8 | 14 | 3 | 11 |
+| 3 | 3 | 22 | 0 | 22 |
 
 * **Time Complexity:** $O(n)$ because we iterate through the `nums` array twice (once to find the total sum, and once to calculate the differences).
 * **Space Complexity:** $O(1)$ auxiliary space. We use an output array to store the results, which is generally not counted towards auxiliary space complexity. The space used for tracking sums is constant.
