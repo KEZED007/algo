@@ -292,6 +292,29 @@ int main() {
 }
 ```
 
+**Output of the program above:**
+
+```text
+String 1: kitten
+String 2: sitting
+
+Levenshtein distance: 3
+Normalized distance: 0.428571
+
+Edit operations:
+Substitute 'k' with 's' (cost 1)
+Match 'i'
+Match 't'
+Match 't'
+Substitute 'e' with 'i' (cost 1)
+Match 'n'
+Insert 'g' (cost 1)
+
+
+With custom costs (Insert:2, Delete:2, Substitute:1):
+Modified distance: 4
+```
+
 ### Key Features:
 
 1. **Dynamic Programming Implementation**:
