@@ -292,6 +292,90 @@ int main() {
 }
 ```
 
+**Output of the program above:**
+
+```text
+String 1: kitten
+String 2: sitting
+
+Levenshtein distance: 3
+Normalized distance: 0.428571
+
+Edit operations:
+Substitute 'k' with 's' (cost 1)
+Match 'i'
+Match 't'
+Match 't'
+Substitute 'e' with 'i' (cost 1)
+Match 'n'
+Insert 'g' (cost 1)
+
+
+With custom costs (Insert:2, Delete:2, Substitute:1):
+Modified distance: 4
+```
+
+### Comparison: Full Matrix vs Two Rows
+
+Each cell of the table depends only on the row above it and the cell to its left. So if only the distance is needed, two rows are enough. The program below uses unit costs and prints each row for `kitten` and `sitting`.
+
+```cpp
+#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
+using namespace std;
+
+int twoRowDistance(const string& a, const string& b, bool printRows) {
+    vector<int> previous(b.size() + 1), current(b.size() + 1);
+    for (size_t j = 0; j <= b.size(); j++) previous[j] = j;
+
+    for (size_t i = 1; i <= a.size(); i++) {
+        current[0] = i;
+        for (size_t j = 1; j <= b.size(); j++) {
+            int substitute = previous[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1);
+            current[j] = min({previous[j] + 1, current[j - 1] + 1, substitute});
+        }
+        if (printRows) {
+            cout << a[i - 1] << ":";
+            for (int value : current) cout << " " << value;
+            cout << endl;
+        }
+        previous = current;
+    }
+    return previous[b.size()];
+}
+
+int main() {
+    int distance = twoRowDistance("kitten", "sitting", true);
+    cout << "distance: " << distance << endl;
+    cout << "empty vs abc: " << twoRowDistance("", "abc", false) << endl;
+    return 0;
+}
+```
+
+**Output:**
+
+```text
+k: 1 1 2 3 4 5 6 7
+i: 2 2 1 2 3 4 5 6
+t: 3 3 2 1 2 3 4 5
+t: 4 4 3 2 1 2 3 4
+e: 5 5 4 3 2 2 3 4
+n: 6 6 5 4 3 3 2 3
+distance: 3
+empty vs abc: 3
+```
+
+**Boundary case:** when the first string is empty, no row is computed after the initial one, so the answer is the last value of `0 1 2 3`: three insertions turn `""` into `"abc"`.
+
+| | Full matrix (`calculateDistance`) | Two rows (`twoRowDistance`) |
+|---|---|---|
+| Values stored for `kitten`, `sitting` | 7 × 8 = 56 | 2 × 8 = 16 |
+| Time | O(m × n) | O(m × n) |
+| Extra space | O(m × n) | O(n) |
+| Can rebuild the edit path | Yes, with the stored operations (`calculateDistanceWithPath`) | No, older rows are discarded |
+
 ### Key Features:
 
 1. **Dynamic Programming Implementation**:

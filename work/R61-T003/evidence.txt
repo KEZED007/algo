@@ -1,0 +1,32 @@
+Tool versions:
+  Apple clang version 21.0.0 (clang-2100.4.1.1)
+  v26.8.2
+  Python 3.15.2
+
+[original program output]
+  expected: "String 1: kitten\nString 2: sitting\n\nLevenshtein distance: 3\nNormalized distance: 0.428571\n\nEdit operations:\nSubstitute 'k' with 's' (cost 1)\nMatch 'i'\nMatch 't'\nMatch 't'\nSubstitute 'e' with 'i' (cost 1)\nMatch 'n'\nInsert 'g' (cost 1)\n\n\nWith custom costs (Insert:2, Delete:2, Substitute:1):\nModified distance: 4"
+  actual:   "String 1: kitten\nString 2: sitting\n\nLevenshtein distance: 3\nNormalized distance: 0.428571\n\nEdit operations:\nSubstitute 'k' with 's' (cost 1)\nMatch 'i'\nMatch 't'\nMatch 't'\nSubstitute 'e' with 'i' (cost 1)\nMatch 'n'\nInsert 'g' (cost 1)\n\n\nWith custom costs (Insert:2, Delete:2, Substitute:1):\nModified distance: 4"
+[two_row program output]
+  expected: 'k: 1 1 2 3 4 5 6 7\ni: 2 2 1 2 3 4 5 6\nt: 3 3 2 1 2 3 4 5\nt: 4 4 3 2 1 2 3 4\ne: 5 5 4 3 2 2 3 4\nn: 6 6 5 4 3 3 2 3\ndistance: 3\nempty vs abc: 3'
+  actual:   'k: 1 1 2 3 4 5 6 7\ni: 2 2 1 2 3 4 5 6\nt: 3 3 2 1 2 3 4 5\nt: 4 4 3 2 1 2 3 4\ne: 5 5 4 3 2 2 3 4\nn: 6 6 5 4 3 3 2 3\ndistance: 3\nempty vs abc: 3'
+[full and two-row on 'kitten', 'sitting']
+  expected: '3 3'
+  actual:   '3 3'
+[full and two-row on '', 'abc']
+  expected: '3 3'
+  actual:   '3 3'
+[full and two-row on 'abc', '']
+  expected: '3 3'
+  actual:   '3 3'
+[full and two-row on '', '']
+  expected: '0 0'
+  actual:   '0 0'
+[full and two-row on 'same', 'same']
+  expected: '0 0'
+  actual:   '0 0'
+[full and two-row on 'flaw', 'lawn']
+  expected: '2 2'
+  actual:   '2 2'
+[deliberate wrong result] correctly rejected
+
+ALL CHECKS PASSED
