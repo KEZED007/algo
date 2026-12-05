@@ -349,6 +349,7 @@ int twoRowDistance(const string& a, const string& b, bool printRows) {
 int main() {
     int distance = twoRowDistance("kitten", "sitting", true);
     cout << "distance: " << distance << endl;
+    cout << "empty vs abc: " << twoRowDistance("", "abc", false) << endl;
     return 0;
 }
 ```
@@ -363,7 +364,10 @@ t: 4 4 3 2 1 2 3 4
 e: 5 5 4 3 2 2 3 4
 n: 6 6 5 4 3 3 2 3
 distance: 3
+empty vs abc: 3
 ```
+
+**Boundary case:** when the first string is empty, no row is computed after the initial one, so the answer is the last value of `0 1 2 3`: three insertions turn `""` into `"abc"`.
 
 | | Full matrix (`calculateDistance`) | Two rows (`twoRowDistance`) |
 |---|---|---|
