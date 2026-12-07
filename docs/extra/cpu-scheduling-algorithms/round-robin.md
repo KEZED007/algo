@@ -240,3 +240,32 @@ p3: 3
 p4: 4
 Average response time =  2.25
 ```
+
+**Boundary case: one process shorter than the quantum**
+
+Add this call after the function above. The process runs for its burst time of 1, not the full quantum of 3, because the code uses `run = min(q, p["rbt"])`.
+
+```python
+round_robin((("p1", 0, 1),), 3)
+```
+
+Output:
+
+```text
+Gantt Chart:
+
+    p1
+0         1
+
+Turn Around Time:
+p1: 1
+Average turn around time =  1.0
+
+Waiting Time:
+p1: 0
+Average waiting time =  0.0
+
+Response Time:
+p1: 0
+Average response time =  0.0
+```
