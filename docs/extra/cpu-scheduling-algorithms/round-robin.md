@@ -203,15 +203,13 @@ round_robin(FIXTURE, 3)
 
 **Example:**
 
-Input:
+Input (name, arrival time, burst time), with time quantum 3:
+
 ```text
-Enter no of processes: 4
-Enter name of process, arrival time, and burst time:
 p1 2 5
 p2 3 3
 p3 5 7
 p4 12 2
-Enter time quantum: 3
 ```
 
 Output:
