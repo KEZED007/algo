@@ -72,6 +72,10 @@ For `arr = [2, 1, 5, 1, 3, 2]` and `K = 3`:
 | 4 | `[5, 1, 3]` | 9 | 9 |
 | 5 | `[1, 3, 2]` | 6 | 9 |
 
+### Boundary Case: K Equals the Array Length
+
+For `arr = [2, 1, 5, 1, 3, 2]` and `K = 6` there is only one window, the whole array. The second loop never runs, so the result is the sum of the first window: `14`. If `K` is larger than the array length, the functions below print a message and return `-1`.
+
 ### C++ Code Implementation:
 
 ```cpp
