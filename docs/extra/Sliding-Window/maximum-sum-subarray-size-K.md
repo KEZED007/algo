@@ -54,6 +54,24 @@ This problem can be efficiently solved using the **Sliding Window** technique. I
 ### Space Complexity:
 - **O(1)**, since we only need a few variables to keep track of the current sum and the maximum sum.
 
+### Loop Invariant:
+
+This assumes `1 <= K <= n`. Right after the first window, and again after every slide that ends at index `i`:
+
+1. `current_sum` is the sum of the `K` elements `arr[i-K+1]` to `arr[i]`.
+2. `max_sum` is the largest sum of all windows seen so far, that is, all windows ending at or before `i`.
+
+It is true at the start, because the first loop adds exactly `arr[0]` to `arr[K-1]`. Each slide adds `arr[i]` and removes `arr[i-K]`, so statement 1 stays true, and `max` keeps statement 2 true. When the loop ends, every window has been seen, so `max_sum` is the answer.
+
+For `arr = [2, 1, 5, 1, 3, 2]` and `K = 3`:
+
+| `i` | window | `current_sum` | `max_sum` |
+|-----|--------|---------------|-----------|
+| 2 | `[2, 1, 5]` | 8 | 8 |
+| 3 | `[1, 5, 1]` | 7 | 8 |
+| 4 | `[5, 1, 3]` | 9 | 9 |
+| 5 | `[1, 3, 2]` | 6 | 9 |
+
 ### C++ Code Implementation:
 
 ```cpp
