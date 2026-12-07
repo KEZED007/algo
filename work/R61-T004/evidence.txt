@@ -1,0 +1,62 @@
+Tool versions:
+  Apple clang version 21.0.0 (clang-2100.4.1.1)
+  v26.8.2
+  Python 3.15.2
+
+[published program output]
+  expected: 'Maximum sum of subarray of size 3: 9\n'
+  actual:   'Maximum sum of subarray of size 3: 9\n'
+[published table]
+  expected: [[2, 8, 8], [3, 7, 8], [4, 9, 9], [5, 6, 9]]
+  actual:   [[2, 8, 8], [3, 7, 8], [4, 9, 9], [5, 6, 9]]
+[invariant arr=[2, 1, 5, 1, 3, 2] K=3]
+  expected: [[2, 8, 8], [3, 7, 8], [4, 9, 9], [5, 6, 9]]
+  actual:   [[2, 8, 8], [3, 7, 8], [4, 9, 9], [5, 6, 9]]
+[result arr=[2, 1, 5, 1, 3, 2] K=3]
+  expected: 'RESULT 9'
+  actual:   'RESULT 9'
+[invariant arr=[2, 1, 5, 1, 3, 2] K=6]
+  expected: [[5, 14, 14]]
+  actual:   [[5, 14, 14]]
+[result arr=[2, 1, 5, 1, 3, 2] K=6]
+  expected: 'RESULT 14'
+  actual:   'RESULT 14'
+[invariant arr=[2, 1, 5, 1, 3, 2] K=1]
+  expected: [[0, 2, 2], [1, 1, 2], [2, 5, 5], [3, 1, 5], [4, 3, 5], [5, 2, 5]]
+  actual:   [[0, 2, 2], [1, 1, 2], [2, 5, 5], [3, 1, 5], [4, 3, 5], [5, 2, 5]]
+[result arr=[2, 1, 5, 1, 3, 2] K=1]
+  expected: 'RESULT 5'
+  actual:   'RESULT 5'
+[invariant arr=[7] K=1]
+  expected: [[0, 7, 7]]
+  actual:   [[0, 7, 7]]
+[result arr=[7] K=1]
+  expected: 'RESULT 7'
+  actual:   'RESULT 7'
+[invariant arr=[-4, -2, -7] K=2]
+  expected: [[1, -6, -6], [2, -9, -6]]
+  actual:   [[1, -6, -6], [2, -9, -6]]
+[result arr=[-4, -2, -7] K=2]
+  expected: 'RESULT -6'
+  actual:   'RESULT -6'
+[invariant arr=[0, 0, 0, 0] K=2]
+  expected: [[1, 0, 0], [2, 0, 0], [3, 0, 0]]
+  actual:   [[1, 0, 0], [2, 0, 0], [3, 0, 0]]
+[result arr=[0, 0, 0, 0] K=2]
+  expected: 'RESULT 0'
+  actual:   'RESULT 0'
+[invariant arr=[9, 8, 1, 1, 1] K=2]
+  expected: [[1, 17, 17], [2, 9, 17], [3, 2, 17], [4, 2, 17]]
+  actual:   [[1, 17, 17], [2, 9, 17], [3, 2, 17], [4, 2, 17]]
+[result arr=[9, 8, 1, 1, 1] K=2]
+  expected: 'RESULT 17'
+  actual:   'RESULT 17'
+[invariant arr=[1, 1, 1, 8, 9] K=2]
+  expected: [[1, 2, 2], [2, 2, 2], [3, 9, 9], [4, 17, 17]]
+  actual:   [[1, 2, 2], [2, 2, 2], [3, 9, 9], [4, 17, 17]]
+[result arr=[1, 1, 1, 8, 9] K=2]
+  expected: 'RESULT 17'
+  actual:   'RESULT 17'
+[deliberate wrong result] correctly rejected
+
+ALL CHECKS PASSED
