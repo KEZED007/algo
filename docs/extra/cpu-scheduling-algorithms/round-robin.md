@@ -83,124 +83,122 @@ It measures how quickly a system responds to a process (important in interactive
 
 ## 7. Python Implementation
 
+The example gives the same result on every run: the processes are a fixed tuple passed to the function, so there is no typed input and no state left over from an earlier call. It uses no random numbers, dates or locale settings, so there is no global setting to restore.
+
 ```python
-data = []
+def round_robin(process_list, q):
+    # process_list: (name, arrival time, burst time) tuples; needs at least one, and q >= 1
+    n = len(process_list)
+    data = [
+        {"name": name, "at": at, "bt": bt, "order": i}
+        for i, (name, at, bt) in enumerate(process_list, start=1)
+    ]
 
-n = int(input("Enter no of processes: "))
+    p_data = data.copy()
 
-print("Enter name of process, arrival time, burst time:")
+    time = 0
+    intervals = ["0"]
+    processes = []
 
-for i in range(1, n + 1):
-    d = {}
-    d["name"], d["at"], d["bt"] = list(map(str, input().split()))
-    d["at"] = int(d["at"])
-    d["bt"] = int(d["bt"])
-    d["order"] = i
-    data.append(d)
-
-q = int(input("Enter time quantum: "))
-
-p_data = data.copy()
-
-time = 0
-intervals = ["0"]
-processes = []
-
-print("\nGantt Chart:")
-
-for p in data:
-    p["rbt"] = p["bt"]
-    p["st"] = None
-
-ready = []
-
-while data or ready:
+    print("Gantt Chart:")
 
     for p in data:
-        if p["at"] <= time and p not in ready:
+        p["rbt"] = p["bt"]
+        p["st"] = None
+
+    ready = []
+
+    while data or ready:
+
+        for p in data:
+            if p["at"] <= time and p not in ready:
+                ready.append(p)
+
+        if not ready:
+            processes.append("idle")
+            time += 1
+            intervals.append(str(time))
+            continue
+
+        p = ready.pop(0)
+
+        processes.append(p["name"])
+
+        if p["st"] is None:
+            p["st"] = time
+
+        run = min(q, p["rbt"])
+
+        time += run
+        p["rbt"] -= run
+        intervals.append(str(time))
+
+        for x in data:
+            if x["at"] <= time and x not in ready and x != p:
+                ready.append(x)
+
+        if p["rbt"] == 0:
+            p["ct"] = time
+            data.remove(p)
+        else:
             ready.append(p)
 
-    if not ready:
-        processes.append("idle")
-        time += 1
-        intervals.append(str(time))
-        continue
 
-    p = ready.pop(0)
+    processes1 = processes.copy()
+    intervals1 = intervals.copy()
 
-    processes.append(p["name"])
+    processes2 = []
+    intervals2 = [intervals1[0]]
 
-    if p["st"] is None:
-        p["st"] = time
+    for i in range(len(processes1)-1):
+        if processes1[i] == processes1[i+1]:
+            processes1[i] = None
+            intervals1[i+1] = None
 
-    run = min(q, p["rbt"])
+    for i in range(len(processes1)-1):
+        if processes1[i] != None:
+            processes2.append(processes1[i])
+        if intervals1[i+1] != None:
+            intervals2.append(intervals1[i+1])
 
-    time += run
-    p["rbt"] -= run
-    intervals.append(str(time))
+    processes2.append(processes1[-1])
+    intervals2.append(intervals1[-1])
 
-    for x in data:
-        if x["at"] <= time and x not in ready and x != p:
-            ready.append(x)
-
-    if p["rbt"] == 0:
-        p["ct"] = time
-        data.remove(p)
-    else:
-        ready.append(p)
+    print()
+    print("    ", end="")
+    print("        ".join(processes2))
+    print("         ".join(intervals2))
 
 
-processes1 = processes.copy()
-intervals1 = intervals.copy()
-
-processes2 = []
-intervals2 = [intervals1[0]]
-
-for i in range(len(processes1)-1):
-    if processes1[i] == processes1[i+1]:
-        processes1[i] = None
-        intervals1[i+1] = None
-
-for i in range(len(processes1)-1):
-    if processes1[i] != None:
-        processes2.append(processes1[i])
-    if intervals1[i+1] != None:
-        intervals2.append(intervals1[i+1])
-
-processes2.append(processes1[-1])
-intervals2.append(intervals1[-1])
-
-print()
-print("    ", end="")
-print("        ".join(processes2))
-print("         ".join(intervals2))
+    tat = 0
+    print("\nTurn Around Time:")
+    for p in p_data:
+        p["tat"] = p["ct"] - p["at"]
+        tat += p["tat"]
+        print(f"{p['name']}: {p['tat']}")
+    print("Average turn around time = ", tat / n)
 
 
-tat = 0
-print("\nTurn Around Time:")
-for p in p_data:
-    p["tat"] = p["ct"] - p["at"]
-    tat += p["tat"]
-    print(f"{p['name']}: {p['tat']}")
-print("Average turn around time = ", tat / n)
+    wt = 0
+    print("\nWaiting Time:")
+    for p in p_data:
+        p["wt"] = p["tat"] - p["bt"]
+        wt += p["wt"]
+        print(f"{p['name']}: {p['wt']}")
+    print("Average waiting time = ", wt / n)
 
 
-wt = 0
-print("\nWaiting Time:")
-for p in p_data:
-    p["wt"] = p["tat"] - p["bt"]
-    wt += p["wt"]
-    print(f"{p['name']}: {p['wt']}")
-print("Average waiting time = ", wt / n)
+    rt = 0
+    print("\nResponse Time:")
+    for p in p_data:
+        p["rt"] = p["st"] - p["at"]
+        rt += p["rt"]
+        print(f"{p['name']}: {p['rt']}")
+    print("Average response time = ", rt / n)
 
 
-rt = 0
-print("\nResponse Time:")
-for p in p_data:
-    p["rt"] = p["st"] - p["at"]
-    rt += p["rt"]
-    print(f"{p['name']}: {p['rt']}")
-print("Average response time = ", rt / n)
+FIXTURE = (("p1", 2, 5), ("p2", 3, 3), ("p3", 5, 7), ("p4", 12, 2))
+round_robin(FIXTURE, 3)
 ```
 
 **Example:**
