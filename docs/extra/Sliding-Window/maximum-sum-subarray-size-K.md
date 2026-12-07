@@ -97,6 +97,12 @@ int main() {
     return 0;
 }
 ```
+**Output:**
+
+```text
+Maximum sum of subarray of size 3: 9
+```
+
 ### Python Code Implementation:
 ```python
 def max_sum_subarray(arr, k):
