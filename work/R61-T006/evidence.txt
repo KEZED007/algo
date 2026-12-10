@@ -1,0 +1,112 @@
+Tool versions:
+  Python 3.15.2
+  node v26.8.2
+
+[published output]
+  expected: 'n=5 result=5 calls=9 max_depth=5 memo={2: 1, 3: 2, 4: 3, 5: 5}\nn=0 result=0 calls=1 max_depth=1 memo={}\n'
+  actual:   'n=5 result=5 calls=9 max_depth=5 memo={2: 1, 3: 2, 4: 3, 5: 5}\nn=0 result=0 calls=1 max_depth=1 memo={}\n'
+[n=0 result and depth]
+  expected: (0, 1)
+  actual:   (0, 1)
+[n=1 result and depth]
+  expected: (1, 1)
+  actual:   (1, 1)
+[n=2 result and depth]
+  expected: (1, 2)
+  actual:   (1, 2)
+[n=3 result and depth]
+  expected: (2, 3)
+  actual:   (2, 3)
+[n=4 result and depth]
+  expected: (3, 4)
+  actual:   (3, 4)
+[n=5 result and depth]
+  expected: (5, 5)
+  actual:   (5, 5)
+[published table, in storing order]
+  expected: [(2, 1), (3, 2), (4, 3), (5, 5)]
+  actual:   [(2, 1), (3, 2), (4, 3), (5, 5)]
+[calls with memo and without]
+  expected: (9, 15)
+  actual:   (9, 15)
+[n=6 result and depth]
+  expected: (8, 6)
+  actual:   (8, 6)
+[n=7 result and depth]
+  expected: (13, 7)
+  actual:   (13, 7)
+[n=8 result and depth]
+  expected: (21, 8)
+  actual:   (21, 8)
+[n=9 result and depth]
+  expected: (34, 9)
+  actual:   (34, 9)
+[n=10 result and depth]
+  expected: (55, 10)
+  actual:   (55, 10)
+[n=11 result and depth]
+  expected: (89, 11)
+  actual:   (89, 11)
+[n=12 result and depth]
+  expected: (144, 12)
+  actual:   (144, 12)
+[n=13 result and depth]
+  expected: (233, 13)
+  actual:   (233, 13)
+[n=14 result and depth]
+  expected: (377, 14)
+  actual:   (377, 14)
+[n=15 result and depth]
+  expected: (610, 15)
+  actual:   (610, 15)
+[n=16 result and depth]
+  expected: (987, 16)
+  actual:   (987, 16)
+[n=17 result and depth]
+  expected: (1597, 17)
+  actual:   (1597, 17)
+[n=18 result and depth]
+  expected: (2584, 18)
+  actual:   (2584, 18)
+[n=19 result and depth]
+  expected: (4181, 19)
+  actual:   (4181, 19)
+[n=20 result and depth]
+  expected: (6765, 20)
+  actual:   (6765, 20)
+[n=21 result and depth]
+  expected: (10946, 21)
+  actual:   (10946, 21)
+[n=22 result and depth]
+  expected: (17711, 22)
+  actual:   (17711, 22)
+[n=23 result and depth]
+  expected: (28657, 23)
+  actual:   (28657, 23)
+[n=24 result and depth]
+  expected: (46368, 24)
+  actual:   (46368, 24)
+[n=25 result and depth]
+  expected: (75025, 25)
+  actual:   (75025, 25)
+[n=26 result and depth]
+  expected: (121393, 26)
+  actual:   (121393, 26)
+[n=27 result and depth]
+  expected: (196418, 27)
+  actual:   (196418, 27)
+[n=28 result and depth]
+  expected: (317811, 28)
+  actual:   (317811, 28)
+[n=29 result and depth]
+  expected: (514229, 29)
+  actual:   (514229, 29)
+[n=30 result and depth]
+  expected: (832040, 30)
+  actual:   (832040, 30)
+[memo does not prevent deep recursion]
+  expected: 'RecursionError\n'
+  actual:   'RecursionError\n'
+[deliberate wrong result] correctly rejected
+
+ALL CHECKS PASSED
