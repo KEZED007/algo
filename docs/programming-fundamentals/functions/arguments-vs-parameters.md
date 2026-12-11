@@ -78,6 +78,39 @@ function sumAll(...numbers) {
 console.log(sumAll(1, 2, 3, 4, 5)); // Output: 15
 ```
 
+Output:
+
+```text
+15
+```
+
+**Limitation: the rest parameter does not check what it receives.** `numbers` simply collects every argument, whatever its type or shape. The calls below use `sumAll` from above:
+
+```javascript
+console.log(sumAll());             // no arguments
+console.log(sumAll([1, 2, 3]));    // one argument that is an array
+console.log(sumAll(...[1, 2, 3])); // the array spread into three arguments
+console.log(sumAll("1", "2"));     // two strings
+```
+
+Output:
+
+```text
+0
+01,2,3
+6
+012
+```
+
+| Call | `numbers` | Result | Why |
+|------|-----------|--------|-----|
+| `sumAll()` | `[]` | `0` | with nothing to add, `reduce` returns its start value `0` (this is the boundary case) |
+| `sumAll([1, 2, 3])` | `[[1, 2, 3]]` | `"01,2,3"` | there is **one** argument, so `0 + [1, 2, 3]` joins them as text |
+| `sumAll(...[1, 2, 3])` | `[1, 2, 3]` | `6` | the spread operator `...` turns one array into three arguments |
+| `sumAll("1", "2")` | `["1", "2"]` | `"012"` | `+` joins strings instead of adding them, and nothing converts them to numbers |
+
+This is the difference between parameters and arguments in action: `numbers` is one **parameter**, and what it holds depends on how many **arguments** the call passes and what they are.
+
 #### B. Python (`*args` and `**kwargs`)
 Python uses `*args` to collect extra positional arguments as a tuple, and `**kwargs` to collect extra keyword arguments as a dictionary.
 
