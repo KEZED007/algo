@@ -151,6 +151,45 @@ int main() {
 
 ```
 
+**Output:**
+
+```text
+Vertex	Color
+0	0
+1	1
+2	1
+3	0
+```
+
+The program numbers colors from `0`, so color `1` in the example above is color `0` in this output, and color `2` is color `1`.
+
+### Step-by-step Derivation:
+
+Vertices `0`, `1`, `2`, `3` are `A`, `B`, `C`, `D`. `result` starts as `[-1, -1, -1, -1]`, and `result[0] = 0` colors vertex `0` first. For each next vertex `u`, the code marks the colors of its colored neighbors in `available`, picks the first index `cr` that is still `false`, stores it in `result[u]`, and then clears the marks.
+
+| `u` | Neighbors in `graph[u]` | Marked: `available[result[adjacent]] = true` | First `false` index `cr` | `result` after `result[u] = cr` |
+|-----|-------------------------|-----------------------------------------------|--------------------------|----------------------------------|
+| 1 | `0`, `3` | `available[0]` (vertex `3` is still `-1`, so it is skipped) | 1 | `[0, 1, -1, -1]` |
+| 2 | `0`, `3` | `available[0]` (vertex `3` is still `-1`, so it is skipped) | 1 | `[0, 1, 1, -1]` |
+| 3 | `1`, `2` | `available[1]` (both neighbors have color `1`) | 0 | `[0, 1, 1, 0]` |
+
+**Boundary case:** a graph with one vertex and no edges. The loop `for (int u = 1; u < V; u++)` never runs, so only `result[0] = 0` is set. Replace `main` with:
+
+```cpp
+int main() {
+    vector<vector<int>> graph(1);
+    greedyGraphColoring(graph, 1);
+    return 0;
+}
+```
+
+Output:
+
+```text
+Vertex	Color
+0	0
+```
+
 ### Java Implementation:
 ```java
 import java.util.ArrayList;
