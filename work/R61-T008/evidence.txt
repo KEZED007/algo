@@ -1,0 +1,37 @@
+Tool versions:
+  node v26.8.2
+  Python 3.15.2
+
+[worked example]
+  expected: '15\n'
+  actual:   '15\n'
+[contrast calls]
+  expected: '0\n01,2,3\n6\n012\n'
+  actual:   '0\n01,2,3\n6\n012\n'
+[table row sumAll(): numbers]
+  expected: '[]'
+  actual:   '[]'
+[table row sumAll(): result]
+  expected: 0
+  actual:   0
+[table row sumAll([1, 2, 3]): numbers]
+  expected: '[[1,2,3]]'
+  actual:   '[[1,2,3]]'
+[table row sumAll([1, 2, 3]): result]
+  expected: '01,2,3'
+  actual:   '01,2,3'
+[table row sumAll(...[1, 2, 3]): numbers]
+  expected: '[1,2,3]'
+  actual:   '[1,2,3]'
+[table row sumAll(...[1, 2, 3]): result]
+  expected: 6
+  actual:   6
+[table row sumAll("1", "2"): numbers]
+  expected: '["1","2"]'
+  actual:   '["1","2"]'
+[table row sumAll("1", "2"): result]
+  expected: '012'
+  actual:   '012'
+[deliberate wrong result] correctly rejected
+
+ALL CHECKS PASSED

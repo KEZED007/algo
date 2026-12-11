@@ -1,0 +1,71 @@
+
+> algo@0.0.0 prebuild
+> npm run generate:dsa-index && npm run generate:docs-catalog && npm run generate:digest
+
+
+> algo@0.0.0 generate:dsa-index
+> node scripts/generate-dsa-problems-index.js
+
+✅ Indexed 91 DSA problems -> src/data/generated/dsaProblemsIndex.json
+
+> algo@0.0.0 generate:docs-catalog
+> node scripts/generate-docs-catalog.js
+
+✅ Indexed 719 docs -> src/data/generated/docsCatalogIndex.json (1 with explicit difficulty, 718 inferred)
+
+> algo@0.0.0 generate:digest
+> node scripts/generate-algorithm-digest.js
+
+🔍 Scanning docs for Algorithm Digest generation...
+📦 Found 1044 total algorithm articles.
+✅ Saved JSON digest data -> /Users/kezed/algo/src/data/generated/algorithmDigest.json
+✅ Generated RSS feed -> /Users/kezed/algo/static/algorithm-digest.xml
+✅ Generated RSS mirror -> /Users/kezed/algo/static/rss/algorithm-digest.xml
+
+> algo@0.0.0 build
+> cross-env NODE_OPTIONS=--max-old-space-size=6144 docusaurus build --no-minify
+
+[INFO] Website will be built for all these locales: 
+- en
+- hi
+[INFO] [en] Creating an optimized production build...
+[webpackbar] ℹ Compiling Client
+[webpackbar] ℹ Compiling Server
+[webpackbar] ✔ Server: Compiled successfully in 4.78s
+[webpackbar] ✔ Client: Compiled successfully in 5.00s
+[WARNING] {"moduleIdentifier":"/Users/kezed/algo/node_modules/ws/lib/buffer-util.js","moduleName":"./node_modules/ws/lib/buffer-util.js","loc":"117:23-44","message":"Module not found: Error: Can't resolve 'bufferutil' in '/Users/kezed/algo/node_modules/ws/lib'","compilerPath":"server"}
+[WARNING] {"moduleIdentifier":"/Users/kezed/algo/node_modules/ws/lib/validation.js","moduleName":"./node_modules/ws/lib/validation.js","loc":"144:24-49","message":"Module not found: Error: Can't resolve 'utf-8-validate' in '/Users/kezed/algo/node_modules/ws/lib'","compilerPath":"server"}
+(node:25085) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[webpackbar] ℹ Compiling Service Worker
+[webpackbar] ✔ Service Worker: Compiled successfully in 249.45ms
+[WARNING] Docusaurus found broken anchors!
+
+Please check the pages of your site in the list below, and make sure you don't reference any anchor that does not exist.
+Note: it's possible to ignore broken anchors with the 'onBrokenAnchors' Docusaurus configuration, and let the build pass.
+
+Exhaustive list of all broken anchors found:
+- Broken anchor on source page path = /algo/stories/:
+   -> linking to #explore (resolved as: /algo/stories/#explore)
+
+[SUCCESS] Generated static files in "build".
+[INFO] [hi] Creating an optimized production build...
+[webpackbar] ℹ Compiling Client
+[webpackbar] ℹ Compiling Server
+[webpackbar] ✔ Server: Compiled successfully in 3.49s
+[webpackbar] ✔ Client: Compiled successfully in 6.20s
+[WARNING] {"moduleIdentifier":"/Users/kezed/algo/node_modules/ws/lib/buffer-util.js","moduleName":"./node_modules/ws/lib/buffer-util.js","loc":"117:23-44","message":"Module not found: Error: Can't resolve 'bufferutil' in '/Users/kezed/algo/node_modules/ws/lib'","compilerPath":"server"}
+[WARNING] {"moduleIdentifier":"/Users/kezed/algo/node_modules/ws/lib/validation.js","moduleName":"./node_modules/ws/lib/validation.js","loc":"144:24-49","message":"Module not found: Error: Can't resolve 'utf-8-validate' in '/Users/kezed/algo/node_modules/ws/lib'","compilerPath":"server"}
+[webpackbar] ℹ Compiling Service Worker
+[webpackbar] ✔ Service Worker: Compiled successfully in 204.06ms
+[WARNING] Docusaurus found broken anchors!
+
+Please check the pages of your site in the list below, and make sure you don't reference any anchor that does not exist.
+Note: it's possible to ignore broken anchors with the 'onBrokenAnchors' Docusaurus configuration, and let the build pass.
+
+Exhaustive list of all broken anchors found:
+- Broken anchor on source page path = /algo/hi/stories/:
+   -> linking to #explore (resolved as: /algo/hi/stories/#explore)
+
+[SUCCESS] Generated static files in "build/hi".
+[INFO] Use `npm run serve` command to test your build locally.
