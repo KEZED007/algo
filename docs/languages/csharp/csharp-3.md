@@ -166,6 +166,82 @@ public async Task<string> GetDataAsync() {
 
 ---
 
+## 10. What Gets Copied When You Call a Function
+
+By default, C# passes an argument **by value**: the parameter gets a copy of what the variable holds. An `int` variable holds the number itself. An array variable holds a **reference** to the array, so only the reference is copied, not the elements.
+
+The program below starts with the article's `Subtract(10, 5)` and `square(5)` calls, then shows what each kind of call can change. It runs with `dotnet run Program.cs` (.NET 10 or newer).
+
+```csharp
+using System;
+
+int Subtract(int a, int b) { return a - b; }
+void ChangeNumber(int n) { n = 99; }
+void ChangeByRef(ref int n) { n = 99; }
+void ChangeFirst(int[] items) { items[0] = 99; }
+void ReplaceArray(int[] items) { items = new int[] { 7 }; }
+int Factorial(int n) { if (n <= 1) return 1; return n * Factorial(n - 1); }
+Func<int, int> square = x => x * x;
+
+Console.WriteLine($"Subtract(10, 5) = {Subtract(10, 5)}");
+Console.WriteLine($"square(5) = {square(5)}");
+
+int number = 5;
+ChangeNumber(number);
+Console.WriteLine($"after ChangeNumber: {number}");
+ChangeByRef(ref number);
+Console.WriteLine($"after ChangeByRef: {number}");
+
+int[] data = { 1, 2, 3 };
+ChangeFirst(data);
+Console.WriteLine($"after ChangeFirst: {string.Join(",", data)}");
+ReplaceArray(data);
+Console.WriteLine($"after ReplaceArray: {string.Join(",", data)}");
+
+// Boundary case: 0 is already a base case
+Console.WriteLine($"Factorial(0) = {Factorial(0)}");
+
+// Experiment: how much new memory does each call need for 1,000,000 ints?
+int[] big = new int[1_000_000];
+long before = GC.GetAllocatedBytesForCurrentThread();
+ChangeFirst(big);
+long passed = GC.GetAllocatedBytesForCurrentThread() - before;
+before = GC.GetAllocatedBytesForCurrentThread();
+ChangeFirst((int[])big.Clone());
+long cloned = GC.GetAllocatedBytesForCurrentThread() - before;
+Console.WriteLine($"passing the array allocated under 1 KB: {passed < 1024}");
+Console.WriteLine($"cloning it first allocated at least 4,000,000 bytes: {cloned >= 4_000_000}");
+```
+
+Output:
+
+```text
+Subtract(10, 5) = 5
+square(5) = 25
+after ChangeNumber: 5
+after ChangeByRef: 99
+after ChangeFirst: 99,2,3
+after ReplaceArray: 99,2,3
+Factorial(0) = 1
+passing the array allocated under 1 KB: True
+cloning it first allocated at least 4,000,000 bytes: True
+```
+
+| Call | What the function receives | Does the caller see the change? |
+|------|----------------------------|---------------------------------|
+| `ChangeNumber(number)` | a copy of the number | No |
+| `ChangeByRef(ref number)` | the caller's variable itself | Yes |
+| `ChangeFirst(data)` | a copy of the reference to the same array | Yes, the elements are shared |
+| `ReplaceArray(data)` | a copy of the reference | No, only the copy points to the new array |
+
+**Time and space:**
+
+- `Add`, `Subtract`, `Multiply` and `square` do one operation, so their time and extra space are O(1). There is nothing worth benchmarking.
+- Passing an array is O(1) however long it is, because only the reference is copied. `Clone()` copies every element, so it is O(n) in time and space: 1,000,000 ints of 4 bytes each.
+- `Factorial(n)` makes `n` nested calls for `n >= 1`, so it takes O(n) time and O(n) stack space. Its `int` result is only correct up to `n = 12`, because `13!` does not fit in an `int`.
+
+---
+
 ## Summary
 
 Functions are essential in C# for creating reusable, organized, and maintainable code. Understanding the types, access modifiers, and usage of functions will enhance your programming capabilities.
