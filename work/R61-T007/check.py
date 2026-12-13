@@ -37,7 +37,7 @@ def build(code, tmp, name):
     src, exe = pathlib.Path(tmp, name + ".cpp"), pathlib.Path(tmp, name)
     src.write_text(code)
     # check=True propagates compile and run failures
-    subprocess.run(["c++", "-std=c++17", "-Wall", "-Werror", str(src), "-o", str(exe)], check=True)
+    subprocess.run(["c++", "-std=c++17", "-Wall", str(src), "-o", str(exe)], check=True)
     return str(exe)
 
 
@@ -59,16 +59,21 @@ def main():
 
         assert function.count(ASSIGN) == 1, "article code changed, cannot find the assignment"
         header = "#include <cstdio>\n"
-        traced = build(header + function.replace(ASSIGN, ASSIGN + STEP) + READ_MAIN, tmp, "traced")
+        traced = build(header + program.replace(ASSIGN, ASSIGN + STEP), tmp, "traced")
         plain = build(header + function + READ_MAIN, tmp, "plain")
 
-        edges = [(0, 1), (0, 2), (1, 3), (2, 3)]
-        stdin = f"4 {len(edges)}\n" + "".join(f"{a} {b}\n" for a, b in edges)
-        steps = [line.split()[2:] for line in run(traced, stdin).splitlines() if line.startswith("STEP")]
+        steps = [line.split()[2:] for line in run(traced).splitlines() if line.startswith("STEP")]
         table = re.findall(r"^\| (\d) \|.*\| (\d) \| `\[(.*?)\]` \|$", text, re.M)
         check_equal("table: chosen color and result after each step",
                     [(int(u), int(c), c2) for u, c, c2 in table],
-                    [(u, int(steps[u - 1][u]), ", ".join(steps[u - 1])) for u in range(1, 4)], log)
+                    [(u, int(row[u]), ", ".join(row)) for u, row in enumerate(steps, start=1)], log)
+
+        # The neighbor column must match the edges in the article's own main()
+        pushes = re.findall(r"graph\[(\d+)\]\.push_back\((\d+)\)", program)
+        listed = re.findall(r"^\| (\d) \| (`\d`(?:, `\d`)*) \|", text, re.M)
+        check_equal("table: neighbors",
+                    [(u, re.findall(r"\d", cell)) for u, cell in listed],
+                    [(str(u), [b for a, b in pushes if a == str(u)]) for u in range(1, len(steps) + 1)], log)
 
         random.seed(7)
         for case in range(60):

@@ -31,14 +31,14 @@
 [INFO] [en] Creating an optimized production build...
 [webpackbar] ℹ Compiling Client
 [webpackbar] ℹ Compiling Server
-[webpackbar] ✔ Server: Compiled successfully in 4.16s
-[webpackbar] ✔ Client: Compiled successfully in 6.93s
+[webpackbar] ✔ Server: Compiled successfully in 4.32s
+[webpackbar] ✔ Client: Compiled successfully in 7.12s
 [WARNING] {"moduleIdentifier":"/Users/kezed/algo/node_modules/ws/lib/buffer-util.js","moduleName":"./node_modules/ws/lib/buffer-util.js","loc":"117:23-44","message":"Module not found: Error: Can't resolve 'bufferutil' in '/Users/kezed/algo/node_modules/ws/lib'","compilerPath":"server"}
 [WARNING] {"moduleIdentifier":"/Users/kezed/algo/node_modules/ws/lib/validation.js","moduleName":"./node_modules/ws/lib/validation.js","loc":"144:24-49","message":"Module not found: Error: Can't resolve 'utf-8-validate' in '/Users/kezed/algo/node_modules/ws/lib'","compilerPath":"server"}
-(node:22386) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(node:73994) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
 [webpackbar] ℹ Compiling Service Worker
-[webpackbar] ✔ Service Worker: Compiled successfully in 244.38ms
+[webpackbar] ✔ Service Worker: Compiled successfully in 260.38ms
 [WARNING] Docusaurus found broken anchors!
 
 Please check the pages of your site in the list below, and make sure you don't reference any anchor that does not exist.
@@ -52,12 +52,12 @@ Exhaustive list of all broken anchors found:
 [INFO] [hi] Creating an optimized production build...
 [webpackbar] ℹ Compiling Client
 [webpackbar] ℹ Compiling Server
-[webpackbar] ✔ Server: Compiled successfully in 3.60s
-[webpackbar] ✔ Client: Compiled successfully in 6.34s
+[webpackbar] ✔ Server: Compiled successfully in 4.10s
+[webpackbar] ✔ Client: Compiled successfully in 7.27s
 [WARNING] {"moduleIdentifier":"/Users/kezed/algo/node_modules/ws/lib/buffer-util.js","moduleName":"./node_modules/ws/lib/buffer-util.js","loc":"117:23-44","message":"Module not found: Error: Can't resolve 'bufferutil' in '/Users/kezed/algo/node_modules/ws/lib'","compilerPath":"server"}
 [WARNING] {"moduleIdentifier":"/Users/kezed/algo/node_modules/ws/lib/validation.js","moduleName":"./node_modules/ws/lib/validation.js","loc":"144:24-49","message":"Module not found: Error: Can't resolve 'utf-8-validate' in '/Users/kezed/algo/node_modules/ws/lib'","compilerPath":"server"}
 [webpackbar] ℹ Compiling Service Worker
-[webpackbar] ✔ Service Worker: Compiled successfully in 232.06ms
+[webpackbar] ✔ Service Worker: Compiled successfully in 207.82ms
 [WARNING] Docusaurus found broken anchors!
 
 Please check the pages of your site in the list below, and make sure you don't reference any anchor that does not exist.
