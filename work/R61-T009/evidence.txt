@@ -1,0 +1,23 @@
+Tool versions:
+  dotnet 11.0.101
+  node v26.8.2
+  Python 3.15.2
+
+[published output]
+  expected: 'Subtract(10, 5) = 5\nsquare(5) = 25\nafter ChangeNumber: 5\nafter ChangeByRef: 99\nafter ChangeFirst: 99,2,3\nafter ReplaceArray: 99,2,3\nFactorial(0) = 1\npassing the array allocated under 1 KB: True\ncloning it first allocated at least 4,000,000 bytes: True\n'
+  actual:   'Subtract(10, 5) = 5\nsquare(5) = 25\nafter ChangeNumber: 5\nafter ChangeByRef: 99\nafter ChangeFirst: 99,2,3\nafter ReplaceArray: 99,2,3\nFactorial(0) = 1\npassing the array allocated under 1 KB: True\ncloning it first allocated at least 4,000,000 bytes: True\n'
+[same code as earlier example: return a - b;]
+  expected: (True, True)
+  actual:   (True, True)
+[same code as earlier example: Func<int, int> square = x => x * x;]
+  expected: (True, True)
+  actual:   (True, True)
+[same code as earlier example: return n * Factorial(n - 1);]
+  expected: (True, True)
+  actual:   (True, True)
+[12! fits in int, 13! overflows]
+  expected: '479001600 1932053504'
+  actual:   '479001600 1932053504'
+[deliberate wrong result] correctly rejected
+
+ALL CHECKS PASSED
