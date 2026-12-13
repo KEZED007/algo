@@ -198,3 +198,53 @@ const findCircleNum = function(isConnected) {
 
   </TabItem>
 </Tabs>
+
+## Testing the C++ Solution
+
+To run the C++ solution, put these three lines above the `Solution` class:
+
+```text
+#include <iostream>
+#include <vector>
+using namespace std;
+```
+
+and this `main` below it. It runs the two examples above, one boundary case (a single city, `n = 1`) and a chain of three cities:
+
+```cpp
+int main() {
+    vector<vector<vector<int>>> cases = {
+        {{1, 1, 0}, {1, 1, 0}, {0, 0, 1}},  // Example 1
+        {{1, 0, 0}, {0, 1, 0}, {0, 0, 1}},  // Example 2
+        {{1}},                              // boundary: one city
+        {{1, 1, 0}, {1, 1, 1}, {0, 1, 1}},  // chain 0 - 1 - 2
+    };
+    for (auto& isConnected : cases) {
+        cout << Solution().findCircleNum(isConnected) << endl;
+    }
+}
+```
+
+Output:
+
+```text
+2
+3
+1
+1
+```
+
+### Why the chain case is needed
+
+A test protects code only if it fails when the code is broken. To check this, change one operation inside `dfs`: replace the recursive call `dfs(i, isConnected, visit);` with `visit[i] = true;`. This broken version (a *mutant*) marks the direct neighbours of a city but never explores further.
+
+| Case | Correct | Mutant | Mutant caught? |
+|------|---------|--------|----------------|
+| Example 1 | 2 | 2 | No |
+| Example 2 | 3 | 3 | No |
+| One city | 1 | 1 | No |
+| Chain `0 - 1 - 2` | 1 | 2 | **Yes** |
+
+In the chain, city `0` is connected to city `1`, and city `1` to city `2`, but `0` and `2` are not directly connected. The mutant starts at city `0`, marks city `1` and stops, so `visit` is `[true, true, false]` and city `2` is counted as a second province. The correct code calls `dfs` on city `1`, which reaches city `2`.
+
+Only the chain needs an **indirect** connection, so it is the only case here that tests it.
