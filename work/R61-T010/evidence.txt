@@ -1,0 +1,18 @@
+Tool versions:
+  Apple clang version 21.0.0 (clang-2100.4.1.1)
+  v26.8.2
+  Python 3.15.2
+
+[published output]
+  expected: '2\n3\n1\n1\n'
+  actual:   '2\n3\n1\n1\n'
+[mutant output: only the chain differs]
+  expected: ['2', '3', '1', '2']
+  actual:   ['2', '3', '1', '2']
+[table matches real runs]
+  expected: [['2', '3', '1', '1'], ['2', '3', '1', '2']]
+  actual:   [['2', '3', '1', '1'], ['2', '3', '1', '2']]
+[100 random graphs] article code agrees with an independent union-find
+[deliberate wrong result] correctly rejected
+
+ALL CHECKS PASSED
